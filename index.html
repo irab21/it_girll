@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Best Version of Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2ebe2; --card:#fffaf3; --line:#e6d9ca; --ink:#2a1f1a; --muted:#8a776a; --wine:#7a2a2c;
+    --accent:#9a6b45; --accent-soft:#efe1d1; --deep:#3a2620; --done:#7d5a3d;
+    --radius:18px; --shadow:0 1px 2px rgba(91,58,46,.05),0 8px 24px rgba(91,58,46,.06);
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --script:"Pinyon Script","Cormorant Garamond",cursive;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  b,h1,h2,h3,.clock,.num,.big{font-variant-numeric:lining-nums}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+  .wrap{max-width:1280px;margin:0 auto;padding:18px 18px 36px}
+
+  /* banner */
+  .banner{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:6px;height:240px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .banner div{background-size:cover;background-position:center;position:relative}
+  .banner .mid{background-position:center 40%}
+  .banner .mid::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,20,16,.35),rgba(30,20,16,.55))}
+  .banner .mid span{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fffaf4;padding:0 18px}
+  .banner .mid b{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.12}
+  .banner .mid i{font-family:var(--script);font-style:normal;font-size:34px;margin-top:6px}
+
+  .title{display:flex;align-items:center;gap:14px;margin:24px 4px 18px}
+  .title .ico{width:46px;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:22px}
+  h1{font-family:var(--serif);font-weight:500;font-size:42px;line-height:1.05;margin:0}
+  .sub{color:var(--muted);margin-top:2px}
+
+  aside{position:sticky;top:16px}
+  .layout{display:grid;grid-template-columns:260px minmax(0,1fr) 270px;gap:18px;align-items:start}
+  .card,section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  aside .card{padding:18px;margin-bottom:16px}
+  .label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px;margin-bottom:12px}
+  .label::before{content:"✦";color:var(--accent);font-size:10px}
+
+  /* left */
+  .hello{font-family:var(--script);font-size:30px;color:var(--deep);line-height:1.1}
+  .date{color:var(--muted);margin:4px 0 14px}
+  .ringrow{display:flex;align-items:center;gap:16px}
+  .ring{--p:0;width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--accent-soft) 0);display:grid;place-items:center;flex:none}
+  .ring div{width:70px;height:70px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.1}
+  .ring b{font-family:var(--serif);font-size:24px;font-weight:600;display:block}
+  .ring small{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .mini{display:grid;gap:8px;flex:1}
+  .mini div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:6px}
+  .mini span{color:var(--muted);font-size:12px}
+  .mini b{font-family:var(--serif);font-size:22px;font-weight:600}
+  .photo-card{padding:0!important;overflow:hidden;position:relative}
+  .photo-card img{width:100%;height:230px;object-fit:cover;display:block}
+  .photo-card .over{position:absolute;inset:auto 0 0 0;padding:40px 16px 16px;background:linear-gradient(transparent,rgba(46,37,32,.72));color:#fffaf4}
+  .photo-card .over small{font-size:10px;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+  .photo-card .over p{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.2;margin:4px 0 0}
+  .affirm{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .affirm small{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .affirm p{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.25;color:var(--wine);margin:2px 0 0}
+  .ritual img{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
+  .note{color:var(--muted);font-size:12px;margin-top:10px;text-align:center;font-style:italic;font-family:var(--serif);font-size:15px}
+
+  /* right */
+  .habit{margin-bottom:12px}
+  .habit:last-child{margin-bottom:0}
+  .habit .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+  .habit .top span{color:var(--muted);font-size:12px}
+  .bar{height:7px;background:var(--accent-soft);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .4s ease}
+  .mood{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mood img{width:100%;height:112px;object-fit:cover;border-radius:12px;display:block}
+  .mood img.tall{grid-row:span 2;height:232px}
+  .caption{font-family:var(--script);font-size:24px;color:var(--deep);text-align:center;margin-top:10px}
+  .tonight li{margin-bottom:8px}
+  .tonight ul{margin:0;padding-left:18px;color:var(--ink)}
+  .tonight li::marker{color:var(--accent)}
+
+  /* centre sections */
+  .today-bar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .today-bar .lbl{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:8px}
+  .today-bar .lbl b{color:var(--deep)}
+  section{padding:20px 22px;margin-bottom:16px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .sec-title{display:flex;align-items:center;gap:12px}
+  .num{font-family:var(--serif);font-size:15px;color:var(--accent);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;flex:none}
+  h2{font-family:var(--serif);font-weight:500;font-size:26px;margin:0;line-height:1.1}
+  .kicker{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .week{display:flex;gap:4px}
+  .week span{width:20px;text-align:center;font-size:10px;color:var(--muted)}
+  .week span::after{content:"";display:block;width:11px;height:11px;margin:3px auto 0;border-radius:50%;border:1px solid #d9c8b6}
+  .week span.on::after{background:var(--accent);border-color:var(--accent)}
+  .week span.today{color:var(--deep);font-weight:600}
+
+  .row{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#fffdf9;cursor:pointer;user-select:none;transition:background .2s}
+  .row:hover{background:#fbf4ec}
+  .row.done{background:var(--accent-soft);border-color:#e2d1bd}
+  .row.done .txt{color:var(--done)}
+  .box{width:20px;height:20px;border-radius:6px;border:1.5px solid #c9b29a;flex:none;display:grid;place-items:center;transition:all .2s}
+  .row.done .box{background:var(--accent);border-color:var(--accent)}
+  .row.done .box::after{content:"";width:5px;height:10px;border:solid #fffaf4;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .txt{flex:1}
+  .txt small{display:block;color:var(--muted);font-size:12px}
+  .thought{width:100%;margin-top:8px;font-family:var(--serif);font-style:italic;font-size:18px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fffdf9;color:var(--ink);outline:none}
+  .thought:focus{border-color:var(--accent)}
+  .pill{display:inline-block;background:var(--accent-soft);color:var(--deep);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:500}
+  .split{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+  .split div{border:1px solid var(--line);border-radius:10px;padding:7px 3px;text-align:center;font-size:10.5px;color:var(--muted);line-height:1.3}
+  .split div b{display:block;color:var(--ink);font-weight:600;font-size:11px;margin-bottom:2px}
+  .split div.now{background:var(--accent-soft);border-color:#dcc6ad;color:var(--deep)}
+
+  .timer{display:flex;align-items:center;gap:14px;margin-top:12px}
+  .timer .clock{font-family:var(--serif);font-size:34px;font-weight:500;min-width:96px}
+  button{font-family:var(--sans);font-size:13px;border:1px solid var(--line);background:#fffdf9;color:var(--deep);border-radius:99px;padding:7px 16px;cursor:pointer}
+  button:hover{background:var(--accent-soft)}
+  button.primary{background:var(--deep);border-color:var(--deep);color:#fffaf4}
+  button.primary:hover{background:#4a2f25}
+
+  .wt-setup{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+  .wt-setup label{font-size:12px;color:var(--muted)}
+  .wt-setup input{display:block;width:110px;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;font-size:15px;font-family:var(--sans)}
+  .wt-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .wt-top b{font-family:var(--serif);font-size:30px;font-weight:600}
+  .wt-boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+  .wt{border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center;cursor:pointer;background:#fffdf9;transition:all .2s}
+  .wt b{display:block;font-family:var(--serif);font-size:19px;font-weight:600}
+  .wt small{color:var(--muted);font-size:11px}
+  .wt.done{background:var(--accent);border-color:var(--accent);color:#fffaf4}
+  .wt.done small{color:#f3e6d8}
+  .wt-log{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .wt-log label{font-size:12px;color:var(--muted)}
+  .wt-log input{display:block;width:140px;margin-top:4px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;font-size:16px;font-family:var(--sans)}
+  .wt-log input:focus{outline:none;border-color:var(--accent)}
+  .wt-msg{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--wine);padding-bottom:6px}
+  .wt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .wt-stats div{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:#fffdf9}
+  .wt-stats b{display:block;font-family:var(--serif);font-size:24px;font-weight:600}
+  .wt-stats small{color:var(--muted);font-size:11px}
+  .wt{cursor:default}
+  .link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:12px}
+
+  .outfit{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+  .outfit img{width:100%;height:360px;object-fit:cover;object-position:center 20%;border-radius:14px;display:block}
+  .quote{font-family:var(--serif);font-style:italic;font-size:23px;line-height:1.3;color:var(--deep)}
+  .quote small{display:block;font-family:var(--sans);font-style:normal;font-size:12px;color:var(--muted);margin-top:10px}
+
+  footer{margin-top:22px;background:var(--wine);border:1px solid var(--wine);color:#f6e9dc;border-radius:var(--radius);padding:22px;text-align:center;box-shadow:var(--shadow)}
+  footer p{font-family:var(--script);font-size:34px;color:#f6e9dc;margin:0;line-height:1.2}
+  footer p i{font-family:var(--script);font-style:normal;font-size:26px}
+  .credits{margin-top:14px;font-size:10.5px;color:#d9bfae;line-height:1.6}
+  .credits a{color:var(--muted)}
+  details{margin-top:12px;font-size:12px;color:#e6cdbb}
+  details textarea{width:100%;max-width:520px;height:64px;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:11px;background:#fffdf9}
+
+  @media (max-width:1100px){
+    .layout{grid-template-columns:1fr} aside{position:static}
+    aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    aside .card{margin-bottom:0}
+    .left{order:1}.centre{order:2}.right{order:3}
+  }
+  @media (max-width:640px){
+    .banner{height:170px;grid-template-columns:1fr 1.6fr 1fr}.banner .mid b{font-size:21px}.banner .mid i{font-size:22px}
+    h1{font-size:32px}.outfit{grid-template-columns:1fr}.outfit img{height:420px}
+    .split{grid-template-columns:repeat(4,1fr)}.week span{width:15px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <div style="background-image:url(https://i.pinimg.com/736x/ba/40/2f/ba402fe863527e87d60145f22a8d6ca9.jpg);background-position:center 30%"></div>
+    <div class="mid" style="background-image:url(https://i.pinimg.com/736x/1c/aa/3b/1caa3bc667cf541f14b1a38027decd43.jpg)">
+      <span><b>Your whole life can<br>change in one year.</b><i>Make this the one.</i></span>
+    </div>
+    <div style="background-image:url(https://i.pinimg.com/736x/87/13/8a/87138af8ab77c6541ef35376c7010827.jpg)"></div>
+  </div>
+
+  <div class="title">
+    <div class="ico">🖤</div>
+    <div><h1>The Best Version of Me</h1><div class="sub">Be intentional. Be consistent. Be her.</div></div>
+  </div>
+
+  <div class="layout">
+
+    <!-- LEFT -->
+    <aside class="left">
+      <div class="card">
+        <div class="hello" id="hello">Good morning, gorgeous ♡</div>
+        <div class="date" id="dateline"></div>
+        <div class="ringrow">
+          <div class="ring" id="ring"><div><span><b id="ringNum">0/5</b><small>Today</small></span></div></div>
+          <div class="mini">
+            <div><span id="dayLbl">Day</span><b id="dayNum">1</b></div>
+            <div><span>Streak</span><b id="streak">0</b></div>
+          </div>
+        </div>
+        <div class="affirm"><small>Today's affirmation</small><p id="affirm"></p></div>
+      </div>
+
+      <div class="card photo-card">
+        <img src="https://i.pinimg.com/736x/f4/3e/e8/f43ee8e22feb8bcb9e6ff0f3f2ad49c2.jpg" alt="Overeducated, confident, well-spoken" style="height:300px">
+      </div>
+
+      <div class="card ritual">
+        <div class="label">Morning ritual</div>
+        <img src="https://i.pinimg.com/736x/cf/57/30/cf57300b154790e2e6abd6a9eca723af.jpg" alt="Two cappuccinos" style="height:190px">
+        <div class="note">Coffee first, slowly. Phone stays face down.</div>
+      </div>
+    </aside>
+
+    <!-- CENTRE -->
+    <main class="centre">
+      <div class="today-bar">
+        <div class="lbl"><span>Today's progress</span><b id="todayPct">0 of 5</b></div>
+        <div class="bar"><i id="todayBar"></i></div>
+      </div>
+
+      <section>
+        <div class="sec-head">
+          <div class="sec-title"><div class="num">I</div><div><div class="kicker">Morning routine</div><h2>Wake up</h2></div></div>
+          <div class="week" data-week="wake"></div>
+        </div>
+        <div class="row" data-k="up"><div class="box"></div><div class="txt">Up by 10:30<small>Out of bed, curtains open</small></div></div>
+        <div class="row" data-k="nophone"><div class="box"></div><div class="txt">10 minutes, no phone<small>Water, stretch, coffee. The world can wait.</small></div></div>
+        <div class="row" data-k="happy"><div class="box"></div><div class="txt">One happy thought<small>Write it below</small></div></div>
+        <input class="thought" id="thought" placeholder="Today I'm happy about…" maxlength="160">
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <div class="sec-title"><div class="num">II</div><div><div class="kicker">Move</div><h2>Workout</h2></div></div>
+          <div class="week" data-week="workout"></div>
+        </div>
+        <span class="pill" id="todayWorkout"></span>
+        <div class="row" data-k="workout"><div class="box"></div><div class="txt" id="workoutTxt">Done today's workout<small>Not ready yet? A 15-minute walk counts.</small></div></div>
+        <div class="split" id="split"></div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <div class="sec-title"><div class="num">III</div><div><div class="kicker">Mind</div><h2>Study</h2></div></div>
+          <div class="week" data-week="study"></div>
+        </div>
+        <div class="row" data-k="study"><div class="box"></div><div class="txt">10 minutes of study<small>Ten honest minutes. More is a bonus, never the rule.</small></div></div>
+        <div class="timer">
+          <div class="clock" id="clock">10:00</div>
+          <button class="primary" id="timerBtn">Start</button>
+          <button id="timerReset">Reset</button>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <div class="sec-title"><div class="num">IV</div><div><div class="kicker">Body</div><h2>Weight tracker</h2></div></div>
+        </div>
+        <div id="wtSetup" class="wt-setup" hidden>
+          <label>Starting weight (kg)<input id="wtStart" type="number" step="0.1" inputmode="decimal"></label>
+          <label>Goal (kg)<input id="wtGoal" type="number" step="0.1" inputmode="decimal"></label>
+          <button class="primary" id="wtSave">Save goal</button>
+        </div>
+        <div id="wtView" hidden>
+          <div class="wt-log">
+            <label>Today's weight (kg)<input id="wtNow" type="number" step="0.1" min="30" max="250" inputmode="decimal" placeholder="e.g. 79.4"></label>
+            <button class="primary" id="wtLog">Log</button>
+            <span class="wt-msg" id="wtMsg"></span>
+          </div>
+          <div class="wt-top"><span><b id="wtPct">0%</b> <span style="color:var(--muted)">of my goal achieved</span></span><span style="color:var(--muted)" id="wtRange"></span></div>
+          <div class="bar"><i id="wtBar"></i></div>
+          <div class="wt-stats">
+            <div><b id="wtCur">80.0</b><small>Now (kg)</small></div>
+            <div><b id="wtLost">0.0</b><small>Lost (kg)</small></div>
+            <div><b id="wtLeft">5.0</b><small>To go (kg)</small></div>
+          </div>
+          <div class="wt-boxes" id="wtBoxes"></div>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px">
+            <span id="wtHist">Weigh once a week, same morning. Each box fills in when you reach it.</span>
+            <button class="link" id="wtEdit">Change goal</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <div class="sec-title"><div class="num">V</div><div><div class="kicker">Today's look</div><h2>Outfit of the day</h2></div></div>
+        </div>
+        <div class="outfit">
+          <img id="outfitImg" alt="Today's outfit">
+          <div>
+            <div class="quote" id="quote"></div>
+            <div class="row" data-k="wore" style="margin-top:22px"><div class="box"></div><div class="txt">I wore something I love today<small>Optional. Even at home counts.</small></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT -->
+    <aside class="right">
+      <div class="card">
+        <div class="label">This week</div>
+        <div class="habit"><div class="top">Wake up <span id="h-wake">0%</span></div><div class="bar"><i id="b-wake"></i></div></div>
+        <div class="habit"><div class="top">Workout <span id="h-workout">0%</span></div><div class="bar"><i id="b-workout"></i></div></div>
+        <div class="habit"><div class="top">Study <span id="h-study">0%</span></div><div class="bar"><i id="b-study"></i></div></div>
+        <div class="habit"><div class="top">Outfit I love <span id="h-wore">0%</span></div><div class="bar"><i id="b-wore"></i></div></div>
+      </div>
+
+      <div class="card">
+        <div class="label">Mood board</div>
+        <div class="mood">
+          <img class="tall" src="https://i.pinimg.com/736x/69/4b/7c/694b7c379c865d46581c088e051872d0.jpg" alt="">
+          <img src="https://i.pinimg.com/736x/ae/ff/b0/aeffb0fbe8ba64cc6db7c29a635a1632.jpg" alt="">
+          <img src="https://i.pinimg.com/736x/65/c8/bc/65c8bc602ef312975dc0ffacfbb039f6.jpg" alt="">
+          <img src="https://i.pinimg.com/736x/06/8c/41/068c41cf40ffa11bf27b0e670d5ef623.jpg" alt="">
+          <img src="https://i.pinimg.com/736x/4c/c7/0d/4cc70de241b6bccfadd2835e9dee4eb2.jpg" alt="">
+        </div>
+        <div class="caption">Main character energy ♡</div>
+      </div>
+
+      <div class="card photo-card">
+        <img src="https://i.pinimg.com/736x/da/65/cd/da65cd08a3d01825b262a6e3a941c8a5.jpg" alt="You will succeed" style="height:260px;object-position:center 30%">
+      </div>
+
+      <div class="card tonight">
+        <div class="label">Before bed</div>
+        <ul>
+          <li>Alarm set for 10:30</li>
+          <li>Phone across the room</li>
+          <li>Lay out tomorrow's look</li>
+        </ul>
+        <div class="note" style="text-align:left;margin-top:6px">The morning starts the night before.</div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>you just have to get really good at continuing.</p>
+    <details>
+      <summary>Backup</summary>
+      <p>Your ticks are saved in this browser. Copy this code once a week and keep it in Notion. Paste it here to restore on another device.</p>
+      <textarea id="backup"></textarea>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+        <button id="copyBackup">Copy backup code</button>
+        <button id="restoreBackup">Restore</button>
+      </div>
+    </details>
+    <div class="credits">Images from my Pinterest boards.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const START = new Date(2026, 11, 15);           // Day 1: Tue 15 Dec 2026
+  const KEY = "bvom.v1";
+  const DAILY = ["up","nophone","happy","workout","study"];
+  const SPLIT = {1:"Cardio + Shoulders & Biceps",2:"Cardio + Leg Day",3:"Cardio + Core",4:"Cardio + Leg Day 2",5:"Cardio",6:"Cardio",0:"Rest & Stretch"};
+  const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const OUTFITS = [
+    "e5/93/27/e59327cb44ad29accf75064d5516cb1a","8a/87/59/8a87599f27506adaffb7e671ea9dbe76",
+    "a4/93/0a/a4930a6da21d0776451897f8e709d67b","c7/7d/e7/c77de7d54c04083455416a1cdeb6543d",
+    "4a/92/cf/4a92cfbd5239f51addfd0867a93a2195","e6/fe/69/e6fe69924a689e1f498e704932c35685",
+    "c9/b1/b8/c9b1b848e4deb0d2320a21140fd4c2c9","bc/96/5a/bc965affe64fef7503c6228cecaa2a7c",
+    "08/4b/99/084b998954676a51e8955e6b333418d6","e4/d6/54/e4d6549ccf4942663c866d524d8dcc8c",
+    "be/be/23/bebe230d6bcccf7f70abc26dcade2f79","a4/b9/74/a4b974f5e6c11b622527d8760f740f0e"
+  ].map(h => "https://i.pinimg.com/736x/" + h + ".jpg");
+  const QUOTES = [
+    ["We are what we repeatedly do. Excellence, then, is not an act, but a habit.","Will Durant"],
+    ["Ten minutes is not small. It's a vote for who I'm becoming.",""],
+    ["You do not rise to the level of your goals. You fall to the level of your systems.","James Clear"],
+    ["Soft heart. Sharp discipline.",""],
+    ["Well-behaved women seldom make history.","Laurel Thatcher Ulrich"],
+    ["Never miss twice.",""],
+    ["I am not afraid of storms, for I am learning how to sail my ship.","Louisa May Alcott"],
+    ["The outfits are waiting. So is the girl who wears them.",""],
+    ["Every action you take is a vote for the type of person you wish to become.","James Clear"],
+    ["Life shrinks or expands in proportion to one's courage.","Anaïs Nin"],
+    ["Lace on the outside, steel on the inside.",""],
+    ["Motivation is what gets you started. Habit is what keeps you going.","Jim Ryun"],
+    ["What you do every day matters more than what you do once in a while.","Gretchen Rubin"],
+    ["Shy is a feeling. Wearing it anyway is a skill.",""],
+    ["Courage starts with showing up and letting ourselves be seen.","Brené Brown"],
+    ["I'm not waiting to be her. I'm practising being her.",""],
+    ["Small deeds done are better than great deeds planned.","Peter Marshall"],
+    ["Delicate, not fragile.",""],
+    ["Style is a way to say who you are without having to speak.","Rachel Zoe"],
+    ["Consistency is the most underrated flex.",""],
+    ["Fall seven times, stand up eight.","Japanese proverb"]
+  ];
+  const AFFIRM = [
+    "Small progress is still progress.","I keep the promises I make to myself.","Slow mornings, strong habits.",
+    "I am becoming her, one day at a time.","Soft life, sharp mind.","I'm allowed to take up space.",
+    "Discipline is a form of self-love.","Today, I choose me."
+  ];
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,"0");
+  const ymd = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+  const now = new Date();
+  const today = new Date(now); today.setHours(0,0,0,0);
+  const T = ymd(today);
+  const dayIndex = Math.round((today - START) / 864e5);
+  const idx = Math.max(dayIndex, 0);
+
+  let S;
+  try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { S = {}; }
+  S.days = S.days || {};
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+  const day = k => (S.days[k] = S.days[k] || {});
+
+  // left
+  const h = now.getHours();
+  $("hello").textContent = (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening") + ", gorgeous ♡";
+  $("dateline").textContent = today.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+  if (dayIndex < 0) { $("dayLbl").textContent = "Starts"; $("dayNum").textContent = "Tue"; }
+  else $("dayNum").textContent = dayIndex + 1;
+  $("affirm").textContent = AFFIRM[idx % AFFIRM.length];
+
+
+  // centre
+  const wd = today.getDay();
+  $("todayWorkout").textContent = "Today · " + SPLIT[wd];
+  if (wd === 0) $("workoutTxt").innerHTML = "Rest &amp; stretch<small>10 minutes of stretching or a slow walk.</small>";
+  $("split").innerHTML = [1,2,3,4,5,6,0].map(d =>
+    `<div class="${d===wd?"now":""}"><b>${DAYS[d]}</b>${SPLIT[d].replace("Cardio + ","Cardio +<br>")}</div>`).join("");
+  $("outfitImg").src = OUTFITS[idx % OUTFITS.length];
+  const q = QUOTES[idx % QUOTES.length];
+  $("quote").innerHTML = "“" + q[0] + "”<small>" + (q[1] ? "— " + q[1] : "— the best version of me") + "</small>";
+
+  const TEST = {
+    wake: d => d.up && d.nophone && d.happy,
+    workout: d => d.workout,
+    study: d => d.study,
+    wore: d => d.wore
+  };
+
+  function render(){
+    const d = day(T);
+    document.querySelectorAll(".row[data-k]").forEach(r => r.classList.toggle("done", !!d[r.dataset.k]));
+    const n = DAILY.filter(k => d[k]).length;
+    $("todayPct").textContent = n + " of " + DAILY.length;
+    $("todayBar").style.width = (n / DAILY.length * 100) + "%";
+    $("ring").style.setProperty("--p", n / DAILY.length * 100);
+    $("ringNum").textContent = n + "/" + DAILY.length;
+
+    const mon = addDays(today, -((today.getDay() + 6) % 7));
+    const week = [0,1,2,3,4,5,6].map(i => addDays(mon, i));
+    document.querySelectorAll("[data-week]").forEach(el => {
+      const f = TEST[el.dataset.week];
+      el.innerHTML = week.map((dt,i) => `<span class="${f(S.days[ymd(dt)]||{})?"on":""} ${ymd(dt)===T?"today":""}">${"MTWTFSS"[i]}</span>`).join("");
+    });
+    const elapsed = week.filter(dt => dt <= today).length;
+    Object.keys(TEST).forEach(k => {
+      const c = week.filter(dt => dt <= today && TEST[k](S.days[ymd(dt)]||{})).length;
+      const p = Math.round(c / elapsed * 100);
+      $("h-"+k).textContent = c + " of " + elapsed + (elapsed === 1 ? " day" : " days");
+      $("b-"+k).style.width = p + "%";
+    });
+
+    const shown = x => x && DAILY.some(k => x[k]);
+    let s = 0, cur = shown(S.days[T]) ? today : addDays(today, -1);
+    while (shown(S.days[ymd(cur)])) { s++; cur = addDays(cur, -1); }
+    $("streak").textContent = s;
+  }
+  document.querySelectorAll(".row[data-k]").forEach(r => r.addEventListener("click", () => {
+    const d = day(T); d[r.dataset.k] = !d[r.dataset.k]; save(); render();
+  }));
+  $("thought").value = day(T).thought || "";
+  $("thought").addEventListener("input", e => {
+    const d = day(T); d.thought = e.target.value; if (e.target.value.trim()) d.happy = true; save(); render();
+  });
+
+  // study timer
+  let left = 600, tick = null;
+  const draw = () => $("clock").textContent = Math.floor(left/60) + ":" + pad(left%60);
+  $("timerBtn").addEventListener("click", () => {
+    if (tick) { clearInterval(tick); tick = null; $("timerBtn").textContent = "Resume"; return; }
+    $("timerBtn").textContent = "Pause";
+    tick = setInterval(() => {
+      left--; draw();
+      if (left <= 0) { clearInterval(tick); tick = null; left = 0; draw(); $("timerBtn").textContent = "Done ♡";
+        day(T).study = true; save(); render(); }
+    }, 1000);
+  });
+  $("timerReset").addEventListener("click", () => { clearInterval(tick); tick = null; left = 600; draw(); $("timerBtn").textContent = "Start"; });
+
+  // weight: start 80, goal 75; log today's weight to see % of goal achieved
+  S.weight = S.weight || {start:80, goal:75};
+  S.wlog = S.wlog || {};
+  const f1 = n => (Math.round(n*10)/10).toFixed(1);
+  function renderWeight(){
+    const w = S.weight;
+    $("wtSetup").hidden = !!w.editing; $("wtView").hidden = !!w.editing;
+    $("wtSetup").hidden = !w.editing;
+    if (w.editing) return;
+    const dates = Object.keys(S.wlog).sort();
+    const last = dates.length ? dates[dates.length-1] : null;
+    const cur = last ? S.wlog[last] : w.start;
+    const span = w.start - w.goal;
+    const pct = Math.max(0, Math.min(100, Math.round((w.start - cur) / span * 100)));
+    $("wtPct").textContent = pct + "%";
+    $("wtBar").style.width = pct + "%";
+    $("wtRange").textContent = w.start + " → " + w.goal + " kg";
+    $("wtCur").textContent = f1(cur);
+    $("wtLost").textContent = f1(Math.max(0, w.start - cur));
+    $("wtLeft").textContent = f1(Math.max(0, cur - w.goal));
+    if (S.wlog[T]) $("wtNow").value = S.wlog[T];
+    const steps = Math.max(1, Math.round(span / 0.5));
+    let html = "";
+    for (let i = 1; i <= steps; i++) {
+      const kg = w.start - i * 0.5;
+      html += `<div class="wt ${cur <= kg + 1e-9 ? "done" : ""}"><b>${f1(kg)}</b><small>${Math.round(i*100/steps)}%</small></div>`;
+    }
+    $("wtBoxes").innerHTML = html;
+    if (dates.length) {
+      $("wtHist").textContent = "Last logs: " + dates.slice(-4).reverse().map(d =>
+        new Date(d + "T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}) + ": " + f1(S.wlog[d]) + " kg").join("  ·  ");
+    }
+    if (pct >= 100) $("wtMsg").textContent = "Goal 1 complete ♡ Set the next one.";
+  }
+  $("wtLog").addEventListener("click", () => {
+    const v = parseFloat($("wtNow").value);
+    if (!(v >= 30 && v <= 250)) { $("wtNow").focus(); return; }
+    S.wlog[T] = Math.round(v * 10) / 10; save(); renderWeight();
+    const w = S.weight, pct = Math.max(0, Math.min(100, Math.round((w.start - v) / (w.start - w.goal) * 100)));
+    $("wtMsg").textContent = pct > 0 ? pct + "% of the way there ♡" : "Logged. Every week counts ♡";
+  });
+  $("wtNow").addEventListener("keydown", e => { if (e.key === "Enter") $("wtLog").click(); });
+  $("wtSave").addEventListener("click", () => {
+    const st = parseFloat($("wtStart").value), g = parseFloat($("wtGoal").value);
+    if (!(st > g && g > 0)) { $("wtGoal").focus(); return; }
+    S.weight = {start:st, goal:g}; save(); renderWeight();
+  });
+  $("wtEdit").addEventListener("click", () => {
+    $("wtStart").value = S.weight.start; $("wtGoal").value = S.weight.goal; S.weight.editing = true; renderWeight();
+  });
+
+  // backup
+  $("copyBackup").addEventListener("click", () => {
+    $("backup").value = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+    $("backup").select(); try { navigator.clipboard.writeText($("backup").value); } catch(e){}
+  });
+  $("restoreBackup").addEventListener("click", () => {
+    try { S = JSON.parse(decodeURIComponent(escape(atob($("backup").value.trim())))); save(); location.reload(); }
+    catch(e) { $("backup").value = "That code didn't work. Copy it again and paste the whole thing."; }
+  });
+
+  render(); renderWeight();
+})();
+</script>
+</body>
+</html>
