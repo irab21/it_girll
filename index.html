@@ -180,16 +180,17 @@
     h1{font-size:32px}.outfit{grid-template-columns:1fr}.outfit img{height:420px}
     .split{grid-template-columns:repeat(4,1fr)}.week span{width:15px}
   }
-  /* three-part mode for Notion: ?view=part1 | part2 | part3 */
+  /* parts mode for Notion: ?view=part1 | part2 | part3 | part4 */
   body.parts .wrap{padding-top:10px;padding-bottom:10px}
   body.parts [data-part]{display:none}
-  body.parts.p1 [data-part="1"],body.parts.p2 [data-part="2"],body.parts.p3 [data-part="3"]{display:block}
+  body.parts.p1 [data-part="1"],body.parts.p2 [data-part="2"],body.parts.p3 [data-part="3"],body.parts.p4 [data-part="4"]{display:block}
+  body.parts.p4 .outfit img{height:420px}
+  body.parts.p4 footer{margin-top:0}
   body.parts.p1 .banner[data-part="1"]{display:grid}
   body.parts.p1 .title[data-part="1"]{display:flex}
   body.parts aside{position:static}
   body.parts .layout{align-items:start}
   body.parts footer{margin-top:0}
-  body.parts .outfit img{height:320px}
 </style>
 </head>
 <body>
@@ -233,6 +234,18 @@
         <div class="label">Morning ritual</div>
         <img src="https://i.pinimg.com/736x/cf/57/30/cf57300b154790e2e6abd6a9eca723af.jpg" alt="Two cappuccinos" style="height:190px">
         <div class="note">Coffee first, slowly. Phone stays face down.</div>
+      </div>
+      <div class="card photo-card" data-part="3">
+        <img src="https://i.pinimg.com/736x/0d/01/76/0d0176e51b16b5f1fd96786fd49e4b5d.jpg" alt="" style="height:250px;object-position:center">
+      </div>
+      <div class="card photo-card" data-part="3">
+        <img src="https://i.pinimg.com/736x/1c/f2/ea/1cf2eacd59bcd2786bd5601b69a44fbc.jpg" alt="" style="height:250px;object-position:center">
+      </div>
+      <div class="card photo-card" data-part="4">
+        <img src="https://i.pinimg.com/736x/34/2e/bc/342ebcd46abaea1f994b442ca3efaed6.jpg" alt="" style="height:250px;object-position:center">
+      </div>
+      <div class="card photo-card" data-part="4">
+        <img src="https://i.pinimg.com/736x/cd/a2/52/cda2527c4129b63b8c5ff164312c0f60.jpg" alt="" style="height:250px;object-position:center">
       </div>
     </aside>
 
@@ -307,7 +320,7 @@
         </div>
       </section>
 
-      <section data-part="3">
+      <section data-part="4">
         <div class="sec-head">
           <div class="sec-title"><div class="num">V</div><div><div class="kicker">Today's look</div><h2>Outfit of the day</h2></div></div>
         </div>
@@ -356,10 +369,16 @@
         </ul>
         <div class="note" style="text-align:left;margin-top:6px">The morning starts the night before.</div>
       </div>
+      <div class="card photo-card" data-part="4">
+        <img src="https://i.pinimg.com/736x/ba/40/2f/ba402fe863527e87d60145f22a8d6ca9.jpg" alt="" style="height:250px;object-position:center 30%">
+      </div>
+      <div class="card photo-card" data-part="4">
+        <img src="https://i.pinimg.com/736x/ae/ff/b0/aeffb0fbe8ba64cc6db7c29a635a1632.jpg" alt="" style="height:250px;object-position:center">
+      </div>
     </aside>
   </div>
 
-  <footer data-part="3">
+  <footer data-part="4">
     <p>you just have to get really good at continuing.</p>
     <details>
       <summary>Backup</summary>
@@ -418,7 +437,7 @@
     "Discipline is a form of self-love.","Today, I choose me."
   ];
 
-  const VIEW = (new URLSearchParams(location.search).get("view") || "").match(/^part([123])$/);
+  const VIEW = (new URLSearchParams(location.search).get("view") || "").match(/^part([1-4])$/);
   if (VIEW) document.body.classList.add("parts", "p" + VIEW[1]);
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2,"0");
