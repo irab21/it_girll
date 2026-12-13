@@ -167,17 +167,35 @@
     aside .card{margin-bottom:0}
     .left{order:1}.centre{order:2}.right{order:3}
   }
+  @media (max-width:1100px) and (min-width:760px){
+    body.parts .layout{grid-template-columns:200px minmax(0,1fr) 210px;gap:14px}
+    body.parts aside{display:block}
+    body.parts aside .card{margin-bottom:14px}
+    body.parts .hello{font-size:25px}
+    body.parts .ring{width:72px;height:72px}.ring div{width:58px;height:58px}
+    body.parts .split{grid-template-columns:repeat(4,1fr)}
+  }
   @media (max-width:640px){
     .banner{height:170px;grid-template-columns:1fr 1.6fr 1fr}.banner .mid b{font-size:21px}.banner .mid i{font-size:22px}
     h1{font-size:32px}.outfit{grid-template-columns:1fr}.outfit img{height:420px}
     .split{grid-template-columns:repeat(4,1fr)}.week span{width:15px}
   }
+  /* three-part mode for Notion: ?view=part1 | part2 | part3 */
+  body.parts .wrap{padding-top:10px;padding-bottom:10px}
+  body.parts [data-part]{display:none}
+  body.parts.p1 [data-part="1"],body.parts.p2 [data-part="2"],body.parts.p3 [data-part="3"]{display:block}
+  body.parts.p1 .banner[data-part="1"]{display:grid}
+  body.parts.p1 .title[data-part="1"]{display:flex}
+  body.parts aside{position:static}
+  body.parts .layout{align-items:start}
+  body.parts footer{margin-top:0}
+  body.parts .outfit img{height:320px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="banner">
+  <div data-part="1" class="banner">
     <div style="background-image:url(https://i.pinimg.com/736x/ba/40/2f/ba402fe863527e87d60145f22a8d6ca9.jpg);background-position:center 30%"></div>
     <div class="mid" style="background-image:url(https://i.pinimg.com/736x/1c/aa/3b/1caa3bc667cf541f14b1a38027decd43.jpg)">
       <span><b>Your whole life can<br>change in one year.</b><i>Make this the one.</i></span>
@@ -185,7 +203,7 @@
     <div style="background-image:url(https://i.pinimg.com/736x/87/13/8a/87138af8ab77c6541ef35376c7010827.jpg)"></div>
   </div>
 
-  <div class="title">
+  <div data-part="1" class="title">
     <div class="ico">🖤</div>
     <div><h1>The Best Version of Me</h1><div class="sub">Be intentional. Be consistent. Be her.</div></div>
   </div>
@@ -194,7 +212,7 @@
 
     <!-- LEFT -->
     <aside class="left">
-      <div class="card">
+      <div data-part="1" class="card">
         <div class="hello" id="hello">Good morning, gorgeous ♡</div>
         <div class="date" id="dateline"></div>
         <div class="ringrow">
@@ -207,11 +225,11 @@
         <div class="affirm"><small>Today's affirmation</small><p id="affirm"></p></div>
       </div>
 
-      <div class="card photo-card">
+      <div data-part="2" class="card photo-card">
         <img src="https://i.pinimg.com/736x/f4/3e/e8/f43ee8e22feb8bcb9e6ff0f3f2ad49c2.jpg" alt="Overeducated, confident, well-spoken" style="height:300px">
       </div>
 
-      <div class="card ritual">
+      <div data-part="2" class="card ritual">
         <div class="label">Morning ritual</div>
         <img src="https://i.pinimg.com/736x/cf/57/30/cf57300b154790e2e6abd6a9eca723af.jpg" alt="Two cappuccinos" style="height:190px">
         <div class="note">Coffee first, slowly. Phone stays face down.</div>
@@ -220,12 +238,12 @@
 
     <!-- CENTRE -->
     <main class="centre">
-      <div class="today-bar">
+      <div data-part="1" class="today-bar">
         <div class="lbl"><span>Today's progress</span><b id="todayPct">0 of 5</b></div>
         <div class="bar"><i id="todayBar"></i></div>
       </div>
 
-      <section>
+      <section data-part="1">
         <div class="sec-head">
           <div class="sec-title"><div class="num">I</div><div><div class="kicker">Morning routine</div><h2>Wake up</h2></div></div>
           <div class="week" data-week="wake"></div>
@@ -236,7 +254,7 @@
         <input class="thought" id="thought" placeholder="Today I'm happy about…" maxlength="160">
       </section>
 
-      <section>
+      <section data-part="2">
         <div class="sec-head">
           <div class="sec-title"><div class="num">II</div><div><div class="kicker">Move</div><h2>Workout</h2></div></div>
           <div class="week" data-week="workout"></div>
@@ -246,7 +264,7 @@
         <div class="split" id="split"></div>
       </section>
 
-      <section>
+      <section data-part="2">
         <div class="sec-head">
           <div class="sec-title"><div class="num">III</div><div><div class="kicker">Mind</div><h2>Study</h2></div></div>
           <div class="week" data-week="study"></div>
@@ -259,7 +277,7 @@
         </div>
       </section>
 
-      <section>
+      <section data-part="3">
         <div class="sec-head">
           <div class="sec-title"><div class="num">IV</div><div><div class="kicker">Body</div><h2>Weight tracker</h2></div></div>
         </div>
@@ -289,7 +307,7 @@
         </div>
       </section>
 
-      <section>
+      <section data-part="3">
         <div class="sec-head">
           <div class="sec-title"><div class="num">V</div><div><div class="kicker">Today's look</div><h2>Outfit of the day</h2></div></div>
         </div>
@@ -305,7 +323,7 @@
 
     <!-- RIGHT -->
     <aside class="right">
-      <div class="card">
+      <div data-part="1" class="card">
         <div class="label">This week</div>
         <div class="habit"><div class="top">Wake up <span id="h-wake">0%</span></div><div class="bar"><i id="b-wake"></i></div></div>
         <div class="habit"><div class="top">Workout <span id="h-workout">0%</span></div><div class="bar"><i id="b-workout"></i></div></div>
@@ -313,7 +331,7 @@
         <div class="habit"><div class="top">Outfit I love <span id="h-wore">0%</span></div><div class="bar"><i id="b-wore"></i></div></div>
       </div>
 
-      <div class="card">
+      <div data-part="2" class="card">
         <div class="label">Mood board</div>
         <div class="mood">
           <img class="tall" src="https://i.pinimg.com/736x/69/4b/7c/694b7c379c865d46581c088e051872d0.jpg" alt="">
@@ -325,11 +343,11 @@
         <div class="caption">Main character energy ♡</div>
       </div>
 
-      <div class="card photo-card">
+      <div data-part="3" class="card photo-card">
         <img src="https://i.pinimg.com/736x/da/65/cd/da65cd08a3d01825b262a6e3a941c8a5.jpg" alt="You will succeed" style="height:260px;object-position:center 30%">
       </div>
 
-      <div class="card tonight">
+      <div data-part="3" class="card tonight">
         <div class="label">Before bed</div>
         <ul>
           <li>Alarm set for 10:30</li>
@@ -341,7 +359,7 @@
     </aside>
   </div>
 
-  <footer>
+  <footer data-part="3">
     <p>you just have to get really good at continuing.</p>
     <details>
       <summary>Backup</summary>
@@ -400,6 +418,8 @@
     "Discipline is a form of self-love.","Today, I choose me."
   ];
 
+  const VIEW = (new URLSearchParams(location.search).get("view") || "").match(/^part([123])$/);
+  if (VIEW) document.body.classList.add("parts", "p" + VIEW[1]);
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2,"0");
   const ymd = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -553,6 +573,13 @@
     catch(e) { $("backup").value = "That code didn't work. Copy it again and paste the whole thing."; }
   });
 
+  window.addEventListener("storage", e => {
+    if (e.key !== KEY) return;
+    try { S = JSON.parse(e.newValue) || {}; } catch(err) { return; }
+    S.days = S.days || {}; S.weight = S.weight || {start:80, goal:75}; S.wlog = S.wlog || {};
+    $("thought").value = day(T).thought || "";
+    render(); renderWeight();
+  });
   render(); renderWeight();
 })();
 </script>
