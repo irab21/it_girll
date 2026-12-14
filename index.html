@@ -147,6 +147,14 @@
   .wt-stats small{color:var(--muted);font-size:11px}
   .wt{cursor:default}
   .link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:12px}
+  .datenav{display:flex;align-items:center;gap:6px;margin:4px 0 14px}
+  .datenav .date{margin:0;flex:1;min-width:0}
+  .dn{width:26px;height:26px;padding:0;border-radius:50%;font-size:17px;line-height:1;display:inline-grid;place-items:center;flex:none}
+  .dn:disabled{opacity:.3;cursor:default}
+  .totoday{display:block;margin:-8px 0 12px}
+  .viewing{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:0 auto 14px;padding:6px 14px 6px 8px;background:var(--card);border:1px solid var(--line);border-radius:99px;box-shadow:var(--shadow);font-size:13px;color:var(--deep)}
+  body:not(.parts) .viewing,body.parts.p1 .viewing{display:none!important}
+  body.future .row[data-k]{opacity:.55;cursor:default}
 
   .outfit{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
   .outfit img{width:100%;height:360px;object-fit:cover;object-position:center 20%;border-radius:14px;display:block}
@@ -209,15 +217,27 @@
     <div><h1>The Best Version of Me</h1><div class="sub">Be intentional. Be consistent. Be her.</div></div>
   </div>
 
+  <div class="viewing" id="viewing" hidden>
+    <button class="dn" data-step="-1" aria-label="Previous day">‹</button>
+    <span id="viewingTxt"></span>
+    <button class="dn" data-step="1" aria-label="Next day">›</button>
+    <button class="link" data-today>Back to today</button>
+  </div>
+
   <div class="layout">
 
     <!-- LEFT -->
     <aside class="left">
       <div data-part="1" class="card">
         <div class="hello" id="hello">Good morning, gorgeous ♡</div>
-        <div class="date" id="dateline"></div>
+        <div class="datenav">
+          <button class="dn" id="prevDay" aria-label="Previous day">‹</button>
+          <div class="date" id="dateline"></div>
+          <button class="dn" id="nextDay" aria-label="Next day">›</button>
+        </div>
+        <button class="link totoday" id="toToday" hidden>Back to today</button>
         <div class="ringrow">
-          <div class="ring" id="ring"><div><span><b id="ringNum">0/5</b><small>Today</small></span></div></div>
+          <div class="ring" id="ring"><div><span><b id="ringNum">0/5</b><small id="ringLbl">Today</small></span></div></div>
           <div class="mini">
             <div><span id="dayLbl">Day</span><b id="dayNum">1</b></div>
             <div><span>Streak</span><b id="streak">0</b></div>
@@ -252,7 +272,7 @@
     <!-- CENTRE -->
     <main class="centre">
       <div data-part="1" class="today-bar">
-        <div class="lbl"><span>Today's progress</span><b id="todayPct">0 of 5</b></div>
+        <div class="lbl"><span id="progLbl">Today's progress</span><b id="todayPct">0 of 5</b></div>
         <div class="bar"><i id="todayBar"></i></div>
       </div>
 
@@ -301,7 +321,7 @@
         </div>
         <div id="wtView" hidden>
           <div class="wt-log">
-            <label>Today's weight (kg)<input id="wtNow" type="number" step="0.1" min="30" max="250" inputmode="decimal" placeholder="e.g. 79.4"></label>
+            <label><span id="wtNowLbl">Today's weight (kg)</span><input id="wtNow" type="number" step="0.1" min="30" max="250" inputmode="decimal" placeholder="e.g. 79.4"></label>
             <button class="primary" id="wtLog">Log</button>
             <span class="wt-msg" id="wtMsg"></span>
           </div>
@@ -337,7 +357,7 @@
     <!-- RIGHT -->
     <aside class="right">
       <div data-part="1" class="card">
-        <div class="label">This week</div>
+        <div class="label" id="weekLbl">This week</div>
         <div class="habit"><div class="top">Wake up <span id="h-wake">0%</span></div><div class="bar"><i id="b-wake"></i></div></div>
         <div class="habit"><div class="top">Workout <span id="h-workout">0%</span></div><div class="bar"><i id="b-workout"></i></div></div>
         <div class="habit"><div class="top">Study <span id="h-study">0%</span></div><div class="bar"><i id="b-study"></i></div></div>
@@ -373,7 +393,7 @@
         <img src="https://i.pinimg.com/736x/90/81/cb/9081cb74486990078ff780cc1a3595f1.jpg" alt="I have to succeed because I like expensive shit" style="height:300px;object-position:center 50%">
       </div>
       <div class="card photo-card" data-part="4">
-        <img src="https://i.pinimg.com/736x/ae/ff/b0/aeffb0fbe8ba64cc6db7c29a635a1632.jpg" alt="" style="height:200px;object-position:center 35%">
+        <img src="https://i.pinimg.com/736x/63/2e/42/632e42105f246f45c55e44c02f84fab9.jpg" alt="" style="height:200px;object-position:center 70%">
       </div>
     </aside>
   </div>
@@ -395,7 +415,7 @@
 
 <script>
 (function(){
-  const START = new Date(2026, 11, 15);           // Day 1: Tue 15 Dec 2026
+  const START = new Date(2026, 11, 14);           // Day 1: Mon 14 Dec 2026
   const KEY = "bvom.v1";
   const DAILY = ["up","nophone","happy","workout","study"];
   const SPLIT = {1:"Cardio + Shoulders & Biceps",2:"Cardio + Leg Day",3:"Cardio + Core",4:"Cardio + Leg Day 2",5:"Cardio",6:"Cardio",0:"Rest & Stretch"};
@@ -443,36 +463,59 @@
   const pad = n => String(n).padStart(2,"0");
   const ymd = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
   const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
-  const now = new Date();
-  const today = new Date(now); today.setHours(0,0,0,0);
-  const T = ymd(today);
-  const dayIndex = Math.round((today - START) / 864e5);
-  const idx = Math.max(dayIndex, 0);
+  const idxOf = d => Math.round((d - START) / 864e5);
+  const fmtShort = d => d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+  let today, T;                 // the real today and its key
+  const setToday = () => { const n = new Date(); n.setHours(0,0,0,0); today = n; T = ymd(n); };
+  setToday();
+  let SEL = today, SK = T;      // the day being viewed and its key
 
   let S;
   try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { S = {}; }
   S.days = S.days || {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
   const day = k => (S.days[k] = S.days[k] || {});
+  const minDay = () => today < START ? today : START;
 
-  // left
-  const h = now.getHours();
-  $("hello").textContent = (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening") + ", gorgeous ♡";
-  $("dateline").textContent = today.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
-  if (dayIndex < 0) { $("dayLbl").textContent = "Starts"; $("dayNum").textContent = "Tue"; }
-  else $("dayNum").textContent = dayIndex + 1;
-  $("affirm").textContent = AFFIRM[idx % AFFIRM.length];
+  // everything that depends on which day is shown
+  function renderDay(){
+    const isToday = SK === T, future = SEL > today;
+    const h = new Date().getHours();
+    $("hello").textContent = isToday
+      ? (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening") + ", gorgeous ♡"
+      : future ? "Coming up, gorgeous ♡" : "Looking back, gorgeous ♡";
+    $("dateline").textContent = SEL.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long"});
+    const atMin = SEL <= minDay();
+    $("prevDay").disabled = atMin;
+    document.querySelector('#viewing [data-step="-1"]').disabled = atMin;
+    $("toToday").hidden = isToday;
 
+    const di = idxOf(SEL), idx = Math.max(di, 0);
+    if (di < 0) { $("dayLbl").textContent = "Starts"; $("dayNum").textContent = DAYS[START.getDay()]; }
+    else { $("dayLbl").textContent = "Day"; $("dayNum").textContent = di + 1; }
+    $("affirm").textContent = AFFIRM[idx % AFFIRM.length];
 
-  // centre
-  const wd = today.getDay();
-  $("todayWorkout").textContent = "Today · " + SPLIT[wd];
-  if (wd === 0) $("workoutTxt").innerHTML = "Rest &amp; stretch<small>10 minutes of stretching or a slow walk.</small>";
-  $("split").innerHTML = [1,2,3,4,5,6,0].map(d =>
-    `<div class="${d===wd?"now":""}"><b>${DAYS[d]}</b>${SPLIT[d].replace("Cardio + ","Cardio +<br>")}</div>`).join("");
-  $("outfitImg").src = OUTFITS[idx % OUTFITS.length];
-  const q = QUOTES[idx % QUOTES.length];
-  $("quote").innerHTML = "“" + q[0] + "”<small>" + (q[1] ? "— " + q[1] : "— the best version of me") + "</small>";
+    const wd = SEL.getDay();
+    $("todayWorkout").textContent = (isToday ? "Today" : DAYS[wd]) + " · " + SPLIT[wd];
+    $("workoutTxt").innerHTML = wd === 0
+      ? "Rest &amp; stretch<small>10 minutes of stretching or a slow walk.</small>"
+      : (isToday ? "Done today's workout" : "Did the workout") + "<small>Not ready yet? A 15-minute walk counts.</small>";
+    $("split").innerHTML = [1,2,3,4,5,6,0].map(d =>
+      `<div class="${d===wd?"now":""}"><b>${DAYS[d]}</b>${SPLIT[d].replace("Cardio + ","Cardio +<br>")}</div>`).join("");
+    $("outfitImg").src = OUTFITS[idx % OUTFITS.length];
+    const q = QUOTES[idx % QUOTES.length];
+    $("quote").innerHTML = "“" + q[0] + "”<small>" + (q[1] ? "— " + q[1] : "— the best version of me") + "</small>";
+
+    $("ringLbl").textContent = isToday ? "Today" : DAYS[wd];
+    $("progLbl").textContent = isToday ? "Today's progress" : "Progress · " + fmtShort(SEL);
+    $("wtNowLbl").textContent = isToday ? "Today's weight (kg)"
+      : "Weight on " + SEL.toLocaleDateString("en-GB",{day:"numeric",month:"short"}) + " (kg)";
+    document.body.classList.toggle("future", future);
+    $("thought").disabled = future;
+    $("wtNow").disabled = future; $("wtLog").disabled = future;
+    $("viewing").hidden = isToday;
+    $("viewingTxt").textContent = fmtShort(SEL) + (di >= 0 ? " · Day " + (di + 1) : "");
+  }
 
   const TEST = {
     wake: d => d.up && d.nophone && d.happy,
@@ -482,7 +525,7 @@
   };
 
   function render(){
-    const d = day(T);
+    const d = S.days[SK] || {};
     document.querySelectorAll(".row[data-k]").forEach(r => r.classList.toggle("done", !!d[r.dataset.k]));
     const n = DAILY.filter(k => d[k]).length;
     $("todayPct").textContent = n + " of " + DAILY.length;
@@ -490,31 +533,35 @@
     $("ring").style.setProperty("--p", n / DAILY.length * 100);
     $("ringNum").textContent = n + "/" + DAILY.length;
 
-    const mon = addDays(today, -((today.getDay() + 6) % 7));
+    // the week (Mon to Sun) that holds the day being viewed
+    const mon = addDays(SEL, -((SEL.getDay() + 6) % 7));
     const week = [0,1,2,3,4,5,6].map(i => addDays(mon, i));
     document.querySelectorAll("[data-week]").forEach(el => {
       const f = TEST[el.dataset.week];
-      el.innerHTML = week.map((dt,i) => `<span class="${f(S.days[ymd(dt)]||{})?"on":""} ${ymd(dt)===T?"today":""}">${"MTWTFSS"[i]}</span>`).join("");
+      el.innerHTML = week.map((dt,i) => `<span class="${f(S.days[ymd(dt)]||{})?"on":""} ${ymd(dt)===SK?"today":""}">${"MTWTFSS"[i]}</span>`).join("");
     });
-    const elapsed = week.filter(dt => dt <= today).length;
+    const thisWeek = ymd(mon) === ymd(addDays(today, -((today.getDay() + 6) % 7)));
+    $("weekLbl").textContent = thisWeek ? "This week" : "Week of " + mon.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+    const counts = dt => dt <= today && dt >= START;   // only days since Day 1, up to today
+    const elapsed = week.filter(counts).length;
     Object.keys(TEST).forEach(k => {
-      const c = week.filter(dt => dt <= today && TEST[k](S.days[ymd(dt)]||{})).length;
-      const p = Math.round(c / elapsed * 100);
-      $("h-"+k).textContent = c + " of " + elapsed + (elapsed === 1 ? " day" : " days");
-      $("b-"+k).style.width = p + "%";
+      const c = week.filter(dt => counts(dt) && TEST[k](S.days[ymd(dt)]||{})).length;
+      $("h-"+k).textContent = elapsed ? c + " of " + elapsed + (elapsed === 1 ? " day" : " days") : "Not yet";
+      $("b-"+k).style.width = (elapsed ? Math.round(c / elapsed * 100) : 0) + "%";
     });
 
+    // the streak always counts back from the real today
     const shown = x => x && DAILY.some(k => x[k]);
     let s = 0, cur = shown(S.days[T]) ? today : addDays(today, -1);
     while (shown(S.days[ymd(cur)])) { s++; cur = addDays(cur, -1); }
     $("streak").textContent = s;
   }
   document.querySelectorAll(".row[data-k]").forEach(r => r.addEventListener("click", () => {
-    const d = day(T); d[r.dataset.k] = !d[r.dataset.k]; save(); render();
+    if (SEL > today) return;
+    const d = day(SK); d[r.dataset.k] = !d[r.dataset.k]; save(); render();
   }));
-  $("thought").value = day(T).thought || "";
   $("thought").addEventListener("input", e => {
-    const d = day(T); d.thought = e.target.value; if (e.target.value.trim()) d.happy = true; save(); render();
+    const d = day(SK); d.thought = e.target.value; if (e.target.value.trim()) d.happy = true; save(); render();
   });
 
   // study timer
@@ -541,8 +588,8 @@
     $("wtSetup").hidden = !w.editing;
     if (w.editing) return;
     const dates = Object.keys(S.wlog).sort();
-    const last = dates.length ? dates[dates.length-1] : null;
-    const cur = last ? S.wlog[last] : w.start;
+    const upTo = dates.filter(d => d <= SK);
+    const cur = upTo.length ? S.wlog[upTo[upTo.length-1]] : w.start;
     const span = w.start - w.goal;
     const pct = Math.max(0, Math.min(100, Math.round((w.start - cur) / span * 100)));
     $("wtPct").textContent = pct + "%";
@@ -551,7 +598,7 @@
     $("wtCur").textContent = f1(cur);
     $("wtLost").textContent = f1(Math.max(0, w.start - cur));
     $("wtLeft").textContent = f1(Math.max(0, cur - w.goal));
-    if (S.wlog[T]) $("wtNow").value = S.wlog[T];
+    $("wtNow").value = S.wlog[SK] != null ? S.wlog[SK] : "";
     const steps = Math.max(1, Math.round(span / 0.5));
     let html = "";
     for (let i = 1; i <= steps; i++) {
@@ -568,7 +615,8 @@
   $("wtLog").addEventListener("click", () => {
     const v = parseFloat($("wtNow").value);
     if (!(v >= 30 && v <= 250)) { $("wtNow").focus(); return; }
-    S.wlog[T] = Math.round(v * 10) / 10; save(); renderWeight();
+    if (SEL > today) return;
+    S.wlog[SK] = Math.round(v * 10) / 10; save(); renderWeight();
     const w = S.weight, pct = Math.max(0, Math.min(100, Math.round((w.start - v) / (w.start - w.goal) * 100)));
     $("wtMsg").textContent = pct > 0 ? pct + "% of the way there ♡" : "Logged. Every week counts ♡";
   });
@@ -596,10 +644,42 @@
     if (e.key !== KEY) return;
     try { S = JSON.parse(e.newValue) || {}; } catch(err) { return; }
     S.days = S.days || {}; S.weight = S.weight || {start:80, goal:75}; S.wlog = S.wlog || {};
-    $("thought").value = day(T).thought || "";
+    $("thought").value = (S.days[SK] && S.days[SK].thought) || "";
     render(); renderWeight();
   });
-  render(); renderWeight();
+
+  // moving between days; the four Notion parts follow each other
+  const bc = "BroadcastChannel" in window ? new BroadcastChannel("bvom-day") : null;
+  function renderAll(){ renderDay(); render(); renderWeight(); }
+  function go(d, quiet){
+    const x = new Date(d); x.setHours(0,0,0,0);
+    if (x < minDay()) x.setTime(minDay().getTime());
+    SEL = x; SK = ymd(x);
+    $("thought").value = (S.days[SK] && S.days[SK].thought) || "";
+    $("wtMsg").textContent = "";
+    renderAll();
+    if (bc && !quiet) bc.postMessage(SK);
+  }
+  if (bc) bc.onmessage = e => { if (typeof e.data === "string" && e.data !== SK) go(new Date(e.data + "T00:00"), true); };
+  $("prevDay").addEventListener("click", () => go(addDays(SEL, -1)));
+  $("nextDay").addEventListener("click", () => go(addDays(SEL, 1)));
+  $("toToday").addEventListener("click", () => go(today));
+  document.querySelectorAll("#viewing [data-step]").forEach(b => b.addEventListener("click", () => go(addDays(SEL, +b.dataset.step))));
+  document.querySelector("#viewing [data-today]").addEventListener("click", () => go(today));
+
+  // a page left open (Notion keeps embeds alive) moves on at midnight and keeps the greeting current
+  function checkDay(){
+    const wasToday = SK === T, before = T;
+    setToday();
+    if (T !== before && wasToday) go(today, true);
+    else renderDay();
+  }
+  setInterval(checkDay, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkDay(); });
+  window.addEventListener("focus", checkDay);
+
+  $("thought").value = (S.days[SK] && S.days[SK].thought) || "";
+  renderAll();
 })();
 </script>
 </body>
