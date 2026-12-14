@@ -110,7 +110,7 @@
   .row.done .box::after{content:"";width:5px;height:10px;border:solid #fffaf4;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
   .txt{flex:1}
   .txt small{display:block;color:var(--muted);font-size:12px}
-  .thought{width:100%;margin-top:8px;font-family:var(--serif);font-style:italic;font-size:18px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fffdf9;color:var(--ink);outline:none}
+  .thought{display:block;resize:none;overflow:hidden;line-height:1.35;min-height:46px;width:100%;margin-top:8px;font-family:var(--serif);font-style:italic;font-size:18px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fffdf9;color:var(--ink);outline:none}
   .thought:focus{border-color:var(--accent)}
   .pill{display:inline-block;background:var(--accent-soft);color:var(--deep);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:500}
   .split{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
@@ -284,7 +284,7 @@
         <div class="row" data-k="up"><div class="box"></div><div class="txt">Up by 10:30<small>Out of bed, curtains open</small></div></div>
         <div class="row" data-k="nophone"><div class="box"></div><div class="txt">10 minutes, no phone<small>Water, stretch, coffee. The world can wait.</small></div></div>
         <div class="row" data-k="happy"><div class="box"></div><div class="txt">One happy thought<small>Write it below</small></div></div>
-        <input class="thought" id="thought" placeholder="Today I'm happy about…" maxlength="160">
+        <textarea class="thought" id="thought" rows="1" placeholder="Today I'm happy about…" maxlength="400"></textarea>
       </section>
 
       <section data-part="2">
@@ -560,7 +560,11 @@
     if (SEL > today) return;
     const d = day(SK); d[r.dataset.k] = !d[r.dataset.k]; save(); render();
   }));
+  const fitThought = () => { const t = $("thought"); t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; };
+  function setThought(){ $("thought").value = (S.days[SK] && S.days[SK].thought) || ""; fitThought(); }
+  window.addEventListener("resize", fitThought);
   $("thought").addEventListener("input", e => {
+    fitThought();
     const d = day(SK); d.thought = e.target.value; if (e.target.value.trim()) d.happy = true; save(); render();
   });
 
@@ -644,7 +648,7 @@
     if (e.key !== KEY) return;
     try { S = JSON.parse(e.newValue) || {}; } catch(err) { return; }
     S.days = S.days || {}; S.weight = S.weight || {start:80, goal:75}; S.wlog = S.wlog || {};
-    $("thought").value = (S.days[SK] && S.days[SK].thought) || "";
+    setThought();
     render(); renderWeight();
   });
 
@@ -655,7 +659,7 @@
     const x = new Date(d); x.setHours(0,0,0,0);
     if (x < minDay()) x.setTime(minDay().getTime());
     SEL = x; SK = ymd(x);
-    $("thought").value = (S.days[SK] && S.days[SK].thought) || "";
+    setThought();
     $("wtMsg").textContent = "";
     renderAll();
     if (bc && !quiet) bc.postMessage(SK);
@@ -678,7 +682,7 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) checkDay(); });
   window.addEventListener("focus", checkDay);
 
-  $("thought").value = (S.days[SK] && S.days[SK].thought) || "";
+  setThought();
   renderAll();
 })();
 </script>
